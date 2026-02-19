@@ -1,6 +1,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import type { PredictionResult } from '@/lib/prediction-engine';
+import { t } from '@/lib/i18n';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface Props {
   featureImportance: PredictionResult['featureImportance'];
@@ -16,11 +18,13 @@ const COLORS = [
 ];
 
 export default function FeatureImportanceChart({ featureImportance }: Props) {
+  const { language } = useAuth();
+
   return (
     <Card>
       <CardHeader>
         <CardTitle className="font-display text-xl flex items-center gap-2">
-          📊 Feature Importance (Explainability)
+          {t('featureImportance', language)}
         </CardTitle>
       </CardHeader>
       <CardContent>
