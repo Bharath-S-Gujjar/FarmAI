@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Slider } from '@/components/ui/slider';
 import { CROP_OPTIONS, SOIL_OPTIONS, IRRIGATION_OPTIONS, SEASON_OPTIONS, type FarmData } from '@/lib/prediction-engine';
+import { t } from '@/lib/i18n';
+import { useAuth } from '@/contexts/AuthContext';
 import { Leaf, Droplets, Thermometer, FlaskConical } from 'lucide-react';
 
 interface Props {
@@ -14,6 +16,7 @@ interface Props {
 }
 
 export default function FarmInputForm({ onSubmit, isLoading }: Props) {
+  const { language } = useAuth();
   const [form, setForm] = useState<FarmData>({
     cropType: 'rice',
     soilType: 'loamy',
@@ -37,95 +40,88 @@ export default function FarmInputForm({ onSubmit, isLoading }: Props) {
       <CardHeader className="pb-4">
         <CardTitle className="flex items-center gap-2 text-xl font-display">
           <Leaf className="h-5 w-5 text-primary" />
-          Farm & Environmental Data
+          {t('farmData', language)}
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <form
-          onSubmit={e => { e.preventDefault(); onSubmit(form); }}
-          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {/* Crop & Soil */}
+        <form onSubmit={e => { e.preventDefault(); onSubmit(form); }} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <div className="space-y-2">
-            <Label>Crop Type</Label>
+            <Label>{t('cropType', language)}</Label>
             <Select value={form.cropType} onValueChange={v => update('cropType', v)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                {CROP_OPTIONS.map(c => <SelectItem key={c} value={c} className="capitalize">{c}</SelectItem>)}
+                {CROP_OPTIONS.map(c => <SelectItem key={c} value={c}>{t(c as any, language)}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>
 
           <div className="space-y-2">
-            <Label>Soil Type</Label>
+            <Label>{t('soilType', language)}</Label>
             <Select value={form.soilType} onValueChange={v => update('soilType', v)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                {SOIL_OPTIONS.map(s => <SelectItem key={s} value={s} className="capitalize">{s}</SelectItem>)}
+                {SOIL_OPTIONS.map(s => <SelectItem key={s} value={s}>{t(s as any, language)}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>
 
           <div className="space-y-2">
-            <Label className="flex items-center gap-1"><FlaskConical className="h-3.5 w-3.5" /> Soil pH: {form.soilPH}</Label>
+            <Label className="flex items-center gap-1"><FlaskConical className="h-3.5 w-3.5" /> {t('soilPH', language)}: {form.soilPH}</Label>
             <Slider min={3} max={10} step={0.1} value={[form.soilPH]} onValueChange={v => update('soilPH', v[0])} />
           </div>
 
-          {/* NPK */}
           <div className="space-y-2">
-            <Label>Nitrogen (kg/ha): {form.nitrogen}</Label>
+            <Label>{t('nitrogen', language)}: {form.nitrogen}</Label>
             <Slider min={0} max={150} step={5} value={[form.nitrogen]} onValueChange={v => update('nitrogen', v[0])} />
           </div>
           <div className="space-y-2">
-            <Label>Phosphorus (kg/ha): {form.phosphorus}</Label>
+            <Label>{t('phosphorus', language)}: {form.phosphorus}</Label>
             <Slider min={0} max={150} step={5} value={[form.phosphorus]} onValueChange={v => update('phosphorus', v[0])} />
           </div>
           <div className="space-y-2">
-            <Label>Potassium (kg/ha): {form.potassium}</Label>
+            <Label>{t('potassium', language)}: {form.potassium}</Label>
             <Slider min={0} max={150} step={5} value={[form.potassium]} onValueChange={v => update('potassium', v[0])} />
           </div>
 
-          {/* Weather */}
           <div className="space-y-2">
-            <Label className="flex items-center gap-1"><Thermometer className="h-3.5 w-3.5" /> Temperature (°C): {form.temperature}</Label>
+            <Label className="flex items-center gap-1"><Thermometer className="h-3.5 w-3.5" /> {t('temperature', language)}: {form.temperature}</Label>
             <Slider min={0} max={50} step={1} value={[form.temperature]} onValueChange={v => update('temperature', v[0])} />
           </div>
           <div className="space-y-2">
-            <Label className="flex items-center gap-1"><Droplets className="h-3.5 w-3.5" /> Humidity (%): {form.humidity}</Label>
+            <Label className="flex items-center gap-1"><Droplets className="h-3.5 w-3.5" /> {t('humidity', language)}: {form.humidity}</Label>
             <Slider min={0} max={100} step={1} value={[form.humidity]} onValueChange={v => update('humidity', v[0])} />
           </div>
           <div className="space-y-2">
-            <Label>Rainfall (mm): {form.rainfall}</Label>
+            <Label>{t('rainfall', language)}: {form.rainfall}</Label>
             <Slider min={0} max={500} step={10} value={[form.rainfall]} onValueChange={v => update('rainfall', v[0])} />
           </div>
 
-          {/* Farm details */}
           <div className="space-y-2">
-            <Label>Farm Area (hectares)</Label>
+            <Label>{t('farmArea', language)}</Label>
             <Input type="number" min={0.1} step={0.5} value={form.farmArea} onChange={e => update('farmArea', Number(e.target.value))} />
           </div>
           <div className="space-y-2">
-            <Label>Irrigation Type</Label>
+            <Label>{t('irrigationType', language)}</Label>
             <Select value={form.irrigationType} onValueChange={v => update('irrigationType', v)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                {IRRIGATION_OPTIONS.map(i => <SelectItem key={i} value={i} className="capitalize">{i}</SelectItem>)}
+                {IRRIGATION_OPTIONS.map(i => <SelectItem key={i} value={i}>{t(i as any, language)}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>
           <div className="space-y-2">
-            <Label>Season</Label>
+            <Label>{t('season', language)}</Label>
             <Select value={form.season} onValueChange={v => update('season', v)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                {SEASON_OPTIONS.map(s => <SelectItem key={s} value={s} className="capitalize">{s}</SelectItem>)}
+                {SEASON_OPTIONS.map(s => <SelectItem key={s} value={s}>{t(s as any, language)}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>
 
           <div className="sm:col-span-2 lg:col-span-3 pt-2">
             <Button type="submit" className="w-full text-base py-5 font-semibold" disabled={isLoading}>
-              {isLoading ? 'Analyzing...' : '🌾 Run Crop Risk Analysis'}
+              {isLoading ? t('analyzing', language) : t('runAnalysis', language)}
             </Button>
           </div>
         </form>

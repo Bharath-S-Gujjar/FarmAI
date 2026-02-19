@@ -1,5 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { Advisory } from '@/lib/prediction-engine';
+import { t, translateAdvisoryAction } from '@/lib/i18n';
+import { useAuth } from '@/contexts/AuthContext';
 import { AlertTriangle, Info, AlertCircle, Droplets, Leaf, Bug, Sun, Shovel, Sparkles } from 'lucide-react';
 
 interface Props {
@@ -28,11 +30,13 @@ const severityIcon: Record<string, React.ReactNode> = {
 };
 
 export default function AdvisoryPanel({ advisories }: Props) {
+  const { language } = useAuth();
+
   return (
     <Card>
       <CardHeader>
         <CardTitle className="font-display text-xl flex items-center gap-2">
-          📋 SOP & Advisory Recommendations
+          {t('advisoryTitle', language)}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
@@ -45,8 +49,8 @@ export default function AdvisoryPanel({ advisories }: Props) {
             </div>
             <p className="text-sm text-muted-foreground mb-2">{a.description}</p>
             <div className="flex items-start gap-1.5">
-              <span className="text-xs font-semibold text-primary mt-0.5">ACTION:</span>
-              <p className="text-sm font-medium">{a.action}</p>
+              <span className="text-xs font-semibold text-primary mt-0.5">{t('action', language)}:</span>
+              <p className="text-sm font-medium">{translateAdvisoryAction(a.action, language)}</p>
             </div>
           </div>
         ))}
